@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下载 - Lumino MIDI 编辑器</title>
+    <meta name="description" content="下载 Lumino MIDI 编辑器。支持 Windows、macOS 和 Linux 平台">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lumino: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e', 950: '#082f49',
+                        },
+                        dark: {
+                            50: '#f6f6f7', 100: '#e0e0e2', 200: '#c2c2c6', 300: '#9d9da4',
+                            400: '#787882', 500: '#5c5c65', 600: '#494950', 700: '#3e3e44',
+                            800: '#353539', 900: '#2e2e32', 950: '#1a1a1c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .download-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        .download-card:hover {
+            border-color: rgba(14, 165, 233, 0.3);
+            background: rgba(255,255,255,0.04);
+        }
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 40px rgba(14, 165, 233, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-dark-950/80 border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-lumino-400 to-lumino-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">L</span>
+                </div>
+                <span class="font-semibold text-lg">Lumino</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a href="features.html" class="text-gray-400 hover:text-white transition-colors">功能</a>
+                <a href="download.html" class="text-white transition-colors">下载</a>
+                <a href="docs/README.md" class="text-gray-400 hover:text-white transition-colors">文档</a>
+                <a href="https://github.com/BuickMeow/lumino-rs" target="_blank" class="text-gray-400 hover:text-white transition-colors">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-32 pb-16 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">下载 Lumino</h1>
+            <p class="text-xl text-gray-400">选择适合您平台的版本，免费开始使用</p>
+        </div>
+    </section>
+
+    <!-- Download Cards -->
+    <section class="py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Windows -->
+                <div class="download-card rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Windows</h3>
+                            <p class="text-sm text-gray-500">Windows 10 / 11</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <a href="release/windows-amd64/" class="flex items-center justify-between p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-lumino-500/30 transition-all group">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-mono text-gray-400">x64</span>
+                                <span class="text-sm text-gray-300">64 位处理器</span>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-500 group-hover:text-lumino-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                        </a>
+                        <a href="release/windows-arm64/" class="flex items-center justify-between p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-lumino-500/30 transition-all group">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-mono text-gray-400">ARM64</span>
+                                <span class="text-sm text-gray-300">ARM 处理器</span>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-500 group-hover:text-lumino-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-500">需要 Visual C++ Redistributable</p>
+                </div>
+
+                <!-- Linux -->
+                <div class="download-card rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-yellow-500/10 flex items-center justify-center">
+                            <svg class="w-8 h-8 text-yellow-400" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.504 0c-.155 0-.315.008-.48.021-1.2.1-2.566.909-3.253 1.868-.679.948-1.104 2.091-1.316 3.002-.109.473-.15.949-.104 1.401.044.433.163.838.344 1.186.361.693.923 1.257 1.542 1.663.619.406 1.311.659 2.009.753.35.047.702.047 1.049.003.696-.091 1.383-.341 1.997-.743.615-.402 1.171-.964 1.525-1.656.182-.348.301-.754.345-1.188.046-.451.005-.927-.104-1.401-.212-.91-.637-2.054-1.316-3.002-.687-.96-2.053-1.768-3.253-1.868-.165-.013-.325-.021-.48-.021zM9.2 11.382c-.46 0-.917.065-1.357.193-.44.128-.86.32-1.248.57-.388.25-.742.557-1.054.912-.312.355-.58.756-.797 1.194-.217.438-.381.91-.488 1.406-.107.496-.155 1.012-.143 1.538.012.526.083 1.058.212 1.585.129.527.317 1.045.56 1.54.243.495.541.964.887 1.396.346.432.74.823 1.175 1.165.435.342.91.63 1.414.858.504.228 1.035.395 1.582.496.547.101 1.107.135 1.665.101.558-.034 1.112-.135 1.648-.3.536-.165 1.052-.395 1.536-.684.484-.289.934-.636 1.34-1.032.406-.396.765-.84 1.068-1.324.303-.484.548-1.004.728-1.548.18-.544.292-1.11.334-1.684.042-.574.012-1.154-.089-1.722-.101-.568-.27-1.122-.503-1.648-.233-.526-.529-1.02-.881-1.472-.352-.452-.758-.858-1.21-1.21-.452-.352-.946-.648-1.472-.881-.526-.233-1.08-.402-1.648-.503-.568-.101-1.148-.131-1.722-.089-.574.042-1.14.154-1.684.334-.544.18-1.064.425-1.548.728-.484.303-.928.662-1.324 1.068-.396.406-.743.856-1.032 1.34-.289.484-.519 1-.684 1.536-.165.536-.266 1.09-.3 1.648-.034.558 0 1.118.101 1.665.101.547.268 1.078.496 1.582.228.504.516.979.858 1.414.342.435.733.829 1.165 1.175.432.346.901.644 1.396.887.495.243 1.013.431 1.54.56.527.129 1.059.2 1.585.212.526.012 1.042-.036 1.538-.143.496-.107.968-.271 1.406-.488.438-.217.839-.485 1.194-.797.355-.312.662-.666.912-1.054.25-.388.442-.808.57-1.248.128-.44.193-.897.193-1.357 0-.46-.065-.917-.193-1.357-.128-.44-.32-.86-.57-1.248-.25-.388-.557-.742-.912-1.054-.355-.312-.756-.58-1.194-.797-.438-.217-.91-.381-1.406-.488-.496-.107-1.012-.155-1.538-.143-.526.012-1.058.083-1.585.212-.527.129-1.045.317-1.54.56-.495.243-.964.541-1.396.887-.432.346-.823.74-1.165 1.175-.342.435-.63.91-.858 1.414-.228.504-.395 1.035-.496 1.582-.101.547-.135 1.107-.101 1.665.034.558.135 1.112.3 1.648.165.536.395 1.052.684 1.536.289.484.636.934 1.032 1.34.396.406.84.765 1.324 1.068.484.303 1.004.548 1.548.728.544.18 1.11.292 1.684.334.574.042 1.154.012 1.722-.089.568-.101 1.122-.27 1.648-.503.526-.233 1.02-.529 1.472-.881.452-.352.858-.758 1.21-1.21.352-.452.648-.946.881-1.472.233-.526.402-1.08.503-1.648.101-.568.131-1.148.089-1.722-.042-.574-.154-1.14-.334-1.684-.18-.544-.425-1.064-.728-1.548-.303-.484-.662-.928-1.068-1.324-.406-.396-.856-.743-1.34-1.032-.484-.289-1-.519-1.536-.684-.536-.165-1.09-.266-1.648-.3-.558-.034-1.118 0-1.665.101-.547.101-1.078.268-1.582.496-.504.228-.979.516-1.414.858-.435.342-.829.733-1.175 1.165-.346.432-.644.901-.887 1.396-.243.495-.431 1.013-.56 1.54-.129.527-.2 1.059-.212 1.585-.012.526.036 1.042.143 1.538.107.496.271.968.488 1.406.217.438.485.839.797 1.194.312.355.666.662 1.054.912.388.25.808.442 1.248.57.44.128.897.193 1.357.193z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Linux</h3>
+                            <p class="text-sm text-gray-500">主流发行版</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 mb-6">
+                        <a href="release/linux-amd64/" class="flex items-center justify-between p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-lumino-500/30 transition-all group">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-mono text-gray-400">x64</span>
+                                <span class="text-sm text-gray-300">64 位处理器</span>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-500 group-hover:text-lumino-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                        </a>
+                        <a href="release/linux-arm64/" class="flex items-center justify-between p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-lumino-500/30 transition-all group">
+                            <div class="flex items-center gap-3">
+                                <span class="text-sm font-mono text-gray-400">ARM64</span>
+                                <span class="text-sm text-gray-300">ARM 处理器</span>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-500 group-hover:text-lumino-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-xs text-gray-500">需要 Wayland 或 X11</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Build from Source -->
+    <section class="py-16 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="bg-gradient-to-br from-lumino-900/30 to-dark-900/30 border border-lumino-500/20 rounded-2xl p-8">
+                <h2 class="text-2xl font-semibold mb-4">从源码构建</h2>
+                <p class="text-gray-400 mb-6">需要 Rust 1.94.0+ 和对应平台的构建工具</p>
+                <div class="bg-dark-950/80 rounded-xl p-4 font-mono text-sm text-gray-300 overflow-x-auto">
+                    <div class="text-gray-500"># 克隆仓库</div>
+                    <div>git clone https://github.com/BuickMeow/lumino-rs.git</div>
+                    <div>cd lumino-rs</div>
+                    <div class="mt-2 text-gray-500"># 构建发布版本</div>
+                    <div>cargo build --release</div>
+                    <div class="mt-2 text-gray-500"># 运行</div>
+                    <div>cargo run --release</div>
+                </div>
+                <div class="mt-6 flex gap-4">
+                    <a href="docs/development.md" class="text-lumino-400 hover:text-lumino-300 text-sm">查看完整开发指南 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Requirements -->
+    <section class="py-16 px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl font-semibold mb-8 text-center">系统要求</h2>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white/5 rounded-xl p-6 border border-white/5">
+                    <h3 class="font-semibold mb-3 text-blue-400">Windows</h3>
+                    <ul class="text-sm text-gray-400 space-y-2">
+                        <li>Windows 10 或更高</li>
+                        <li>64 位处理器</li>
+                        <li>支持 Vulkan/DX12 的显卡</li>
+                        <li>Visual C++ Redistributable</li>
+                    </ul>
+                </div>
+                <div class="bg-white/5 rounded-xl p-6 border border-white/5">
+                    <h3 class="font-semibold mb-3 text-gray-300">macOS</h3>
+                    <ul class="text-sm text-gray-400 space-y-2">
+                        <li>macOS 11 或更高</li>
+                        <li>Intel 或 Apple Silicon</li>
+                        <li>支持 Metal 的 GPU</li>
+                        <li>Xcode Command Line Tools</li>
+                    </ul>
+                </div>
+                <div class="bg-white/5 rounded-xl p-6 border border-white/5">
+                    <h3 class="font-semibold mb-3 text-yellow-400">Linux</h3>
+                    <ul class="text-sm text-gray-400 space-y-2">
+                        <li>主流发行版</li>
+                        <li>64 位或 ARM64</li>
+                        <li>Wayland 或 X11</li>
+                        <li>GCC/Clang + pkg-config</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-lumino-400 to-lumino-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">L</span>
+                </div>
+                <span class="font-semibold">Lumino</span>
+            </div>
+            <div class="flex gap-6 text-sm text-gray-400">
+                <a href="index.html" class="hover:text-white transition-colors">首页</a>
+                <a href="features.html" class="hover:text-white transition-colors">功能</a>
+                <a href="docs/README.md" class="hover:text-white transition-colors">文档</a>
+            </div>
+            <div class="text-sm text-gray-500">© 2025 Lumino</div>
+        </div>
+    </footer>
+</body>
+</html>

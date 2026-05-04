@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>功能特性 - Lumino MIDI 编辑器</title>
+    <meta name="description" content="Lumino 功能特性：GPU 加速渲染、多后端 MIDI I/O、实时协作编辑、多格式支持">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lumino: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e', 950: '#082f49',
+                        },
+                        dark: {
+                            50: '#f6f6f7', 100: '#e0e0e2', 200: '#c2c2c6', 300: '#9d9da4',
+                            400: '#787882', 500: '#5c5c65', 600: '#494950', 700: '#3e3e44',
+                            800: '#353539', 900: '#2e2e32', 950: '#1a1a1c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            border-color: rgba(14, 165, 233, 0.2);
+            background: rgba(255,255,255,0.04);
+        }
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-dark-950/80 border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-lumino-400 to-lumino-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">L</span>
+                </div>
+                <span class="font-semibold text-lg">Lumino</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a href="features.html" class="text-white transition-colors">功能</a>
+                <a href="download.html" class="text-gray-400 hover:text-white transition-colors">下载</a>
+                <a href="docs/README.md" class="text-gray-400 hover:text-white transition-colors">文档</a>
+                <a href="https://github.com/BuickMeow/lumino-rs" target="_blank" class="text-gray-400 hover:text-white transition-colors">GitHub</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="pt-32 pb-16 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6">功能特性</h1>
+            <p class="text-xl text-gray-400">专业级 MIDI 编辑，为极致性能和现代工作流打造</p>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Feature 1 -->
+                <div class="feature-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-lumino-500/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-lumino-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">GPU 加速渲染</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        基于 wgpu 的跨平台 GPU 渲染管线，支持 Vulkan、Metal、DirectX 12 和 OpenGL。使用 GPU 实例化技术，将数万音符合并为单次 draw call，轻松处理百万级音符。
+                    </p>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            视口裁剪，仅渲染可见区域
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            自适应刷新率，静止时降低功耗
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            双缓冲机制减少同步开销
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-lumino-500/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-lumino-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">多后端 MIDI I/O</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        同时支持 KDMAPI、WinMM 和 XSynth 三大 MIDI 后端，通过统一抽象接口按需切换，无需修改业务代码。
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-gray-300">KDMAPI</span>
+                            <span class="text-sm text-gray-500">Windows / 低延迟</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-gray-300">WinMM</span>
+                            <span class="text-sm text-gray-500">Windows / 高兼容</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-gray-300">XSynth</span>
+                            <span class="text-sm text-gray-500">全平台 / 软件合成</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-lumino-500/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-lumino-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">实时协作编辑</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        基于 WebSocket 的多人在线协作。所有编辑操作实时同步，支持用户标识、冲突解决和断线重连。
+                    </p>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            音符编辑实时同步
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            用户颜色标识
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            自动冲突解决
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-lumino-500/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-lumino-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">多格式支持</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        原生支持 MIDI、Domino DMS 和 Lumino LMPJ 三种格式，无缝导入导出。
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-gray-300">MIDI (.mid/.midi)</span>
+                            <span class="text-sm text-lumino-400">读/写</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2 border-b border-white/5">
+                            <span class="text-gray-300">Domino (.dms)</span>
+                            <span class="text-sm text-lumino-400">读/写</span>
+                        </div>
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-gray-300">Lumino (.lmpj)</span>
+                            <span class="text-sm text-lumino-400">读/写</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-lumino-500/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-lumino-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">现代 UI 框架</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        基于 iced 的数据驱动 UI 框架，响应式布局，支持明暗主题切换和高分屏适配。
+                    </p>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            明暗主题切换
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            自定义快捷键
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            配置持久化
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card rounded-2xl p-8">
+                    <div class="w-12 h-12 rounded-xl bg-lumino-500/10 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-lumino-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">内存安全与监控</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        Rust 所有权系统保证内存安全。双重内存监控（主监控 + 看门狗）防止 OOM 导致系统卡死。
+                    </p>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            零内存泄漏/越界
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            OOM 双重防护
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lumino-400"></span>
+                            实时内存使用显示
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 px-6">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">准备好开始了吗？</h2>
+            <a href="download.html" class="inline-flex items-center gap-2 bg-lumino-600 hover:bg-lumino-500 text-white px-8 py-4 rounded-xl font-semibold transition-all">
+                下载 Lumino
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-lumino-400 to-lumino-600 flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">L</span>
+                </div>
+                <span class="font-semibold">Lumino</span>
+            </div>
+            <div class="flex gap-6 text-sm text-gray-400">
+                <a href="index.html" class="hover:text-white transition-colors">首页</a>
+                <a href="download.html" class="hover:text-white transition-colors">下载</a>
+                <a href="docs/README.md" class="hover:text-white transition-colors">文档</a>
+            </div>
+            <div class="text-sm text-gray-500">© 2025 Lumino</div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "lumino-homepage",
+  "version": "1.0.0",
+  "description": "Lumino MIDI Editor Homepage",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
